@@ -1,0 +1,74 @@
+---
+import { siteConfig } from '@/config/site';
+import { buildMailtoHref } from '@/lib/contactLinks';
+
+const year = new Date().getFullYear();
+const mailHref = buildMailtoHref();
+---
+
+<footer class="relative z-20 overflow-x-clip border-t border-white/10 bg-[#0B0A09] px-4 pb-28 pt-10 text-[#F7F4ED] sm:px-6 sm:pb-28 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <!-- Top Info Row -->
+    <div class="mb-8 flex flex-col gap-6 text-xs text-[#A39D92] sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <p class="font-bold text-[#F7F4ED]">
+          {siteConfig.brandName} · Solo AI Creative Studio
+        </p>
+        <p>AI video ads &amp; UGC only · Honest AI disclosure on every cut.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-bold">
+        {siteConfig.nav.map((item) => (
+          <a href={item.href} class="transition-colors hover:text-[#FF572B]">
+            {item.label}
+          </a>
+        ))}
+        <a
+          href={mailHref}
+          data-track="email_click"
+          data-track-label="footer"
+          class="text-[#F7F4ED] transition-colors hover:text-[#FF572B]"
+        >
+          Email ↗
+        </a>
+        <a
+          href={siteConfig.contact.xUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="x_click"
+          data-track-label="footer"
+          class="text-[#F7F4ED] transition-colors hover:text-[#FF572B]"
+        >
+          X ({siteConfig.contact.xHandle}) ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Giant Graphic Wordmark -->
+    <div
+      class="font-display-punch select-none text-center text-[clamp(4.4rem,23vw,16rem)] leading-[0.78] tracking-[-0.06em]"
+      aria-hidden="true"
+    >
+      K<span class="text-[#FF572B]">1</span>RA
+    </div>
+
+    <!-- Geometric Accent Marks -->
+    <div class="mt-6 flex items-center justify-center gap-3.5" aria-hidden="true">
+      <span class="h-4 w-4 rounded-full bg-[#FF572B]"></span>
+      <span class="h-4 w-4 rotate-45 bg-[#F7F4ED]"></span>
+      <span class="h-4 w-9 rounded-full border-2 border-[#FF572B]"></span>
+      <span class="h-4 w-4 rounded bg-[#F7F4ED]"></span>
+    </div>
+
+    <!-- Bottom Legal Row -->
+    <div class="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-center text-xs text-[#A39D92] sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      <p>© {year} {siteConfig.brandName}. All rights reserved.</p>
+      <p>
+        We only collect contact details you submit in our project form.{' '}
+        <a href="/contact#privacy" class="underline underline-offset-2 hover:text-[#F7F4ED]">
+          Privacy notice
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

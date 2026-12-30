@@ -1,0 +1,35 @@
+---
+interface Step {
+  stage: 'script' | 'storyboard' | 'rough_cut' | 'final';
+  label: string;
+  note: string;
+}
+
+interface Props {
+  steps: Step[];
+}
+
+const { steps } = Astro.props;
+---
+
+<section class="space-y-4">
+  <h2 class="font-display-punch text-2xl text-alt-text sm:text-3xl">
+    Brief to <span class="font-serif-italic text-[1.1em] text-accent">final</span>
+  </h2>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {steps.map((step, idx) => (
+      <div class="flex flex-col gap-2 rounded-2xl border border-alt-border bg-alt-surface p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold tabular-nums text-accent">
+            0{idx + 1}
+          </span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-alt-muted">
+            {step.stage.replace('_', ' ')}
+          </span>
+        </div>
+        <h3 class="text-base font-extrabold text-alt-text">{step.label}</h3>
+        <p class="text-sm leading-relaxed text-alt-muted">{step.note}</p>
+      </div>
+    ))}
+  </div>
+</section>

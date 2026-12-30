@@ -1,0 +1,297 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+import { buildMailtoHref } from '@/lib/contactLinks';
+
+const mailHref = buildMailtoHref();
+---
+
+<BaseLayout
+  title="Contact — K1RA"
+  description="Tell K1RA about your AI video ad or UGC project. Reach out via form, email, or X."
+>
+  <section class="bg-draft-grid relative overflow-x-clip bg-bg pb-20 pt-8 text-text sm:pb-24 sm:pt-12">
+    <div class="pointer-events-none absolute inset-0" style="background: var(--hero-glow);" aria-hidden="true"></div>
+    <div class="bg-fluted-glass pointer-events-none absolute inset-0 opacity-80" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-accent">
+        ● Contact
+      </p>
+      <h1 class="font-display-punch mt-4 text-[clamp(2.8rem,8.5vw,5.8rem)] leading-[0.88] text-text">
+        Let&apos;s get in <span class="font-serif-italic text-[1.12em] text-accent">touch</span>
+      </h1>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+        Tell me about your project — reply by email or X ({siteConfig.contact.replyTime.toLowerCase()}).
+      </p>
+    </div>
+  </section>
+
+  <!-- Contrasting Rounded Form Sheet -->
+  <section class="relative z-10 -mt-8 bg-bg">
+    <div class="rounded-t-[30px] border-t border-alt-border bg-alt-bg px-4 pb-24 pt-12 text-alt-text shadow-[0_-18px_50px_rgba(0,0,0,0.22)] sm:rounded-t-[40px] sm:px-6 sm:pt-16 lg:px-8">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 lg:grid-cols-12">
+        <!-- Left Direct Links -->
+        <div class="space-y-4 lg:col-span-4">
+          <div class="space-y-3 rounded-2xl border border-alt-border bg-alt-surface p-6">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-alt-muted">Direct Channels</h2>
+            <a
+              href={mailHref}
+              data-track="email_click"
+              data-track-label="contact_page"
+              class="flex min-h-[48px] w-full items-center justify-between rounded-full bg-accent px-5 text-sm font-extrabold text-accent-text transition-colors hover:bg-accent-hover"
+            >
+              <span class="truncate">{siteConfig.contact.email}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={siteConfig.contact.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="x_click"
+              data-track-label="contact_page"
+              class="flex min-h-[48px] w-full items-center justify-between rounded-full border border-alt-border bg-alt-bg px-5 text-sm font-bold text-alt-text transition-colors hover:border-accent"
+            >
+              <span>X ({siteConfig.contact.xHandle})</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div id="privacy" class="rounded-2xl border border-alt-border bg-alt-surface p-5 text-xs leading-relaxed text-alt-muted">
+            <strong class="text-alt-text">Privacy notice:</strong> This form only collects the information needed to respond to your enquiry. Your details are never sold or shared.
+          </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="lg:col-span-8">
+          <form
+            id="contact-form"
+            novalidate
+            class="space-y-5 rounded-2xl border border-alt-border bg-alt-surface p-6 sm:p-8"
+          >
+            <div class="hidden" aria-hidden="true">
+              <label for="website-trap">Leave this field empty</label>
+              <input id="website-trap" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-sm font-bold text-alt-text">Your name *</label>
+                <input id="name" name="name" type="text" required autocomplete="name" class="field-input mt-1.5" placeholder="Alex Rivera" />
+                <p class="field-error mt-1 hidden text-xs font-semibold text-accent" data-error-for="name"></p>
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-bold text-alt-text">Email address *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" class="field-input mt-1.5" placeholder="you@brand.com" />
+                <p class="field-error mt-1 hidden text-xs font-semibold text-accent" data-error-for="email"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div>
+                <label for="service" class="block text-sm font-bold text-alt-text">What do you need? *</label>
+                <select id="service" name="service" required class="field-input mt-1.5">
+                  <option value="ai-ad">AI video ad</option>
+                  <option value="ugc">UGC video</option>
+                  <option value="both">Both AI ads &amp; UGC</option>
+                  <option value="not-sure">Not sure yet</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="platform" class="block text-sm font-bold text-alt-text">Main platform *</label>
+                <select id="platform" name="platform" required class="field-input mt-1.5">
+                  <option value="TikTok">TikTok</option>
+                  <option value="Instagram Reels">Instagram Reels</option>
+                  <option value="YouTube Shorts">YouTube Shorts</option>
+                  <option value="Meta Ads">Meta Ads</option>
+                  <option value="Multiple platforms">Multiple platforms</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+              <div>
+                <label for="quantity" class="block text-sm font-bold text-alt-text">How many videos? *</label>
+                <input id="quantity" name="quantity" type="number" min="1" max="50" value="1" required class="field-input mt-1.5" />
+              </div>
+
+              <div>
+                <label for="deadline" class="block text-sm font-bold text-alt-text">Ideal deadline</label>
+                <input id="deadline" name="deadline" type="date" class="field-input mt-1.5" />
+              </div>
+
+              <div>
+                <label for="budget" class="block text-sm font-bold text-alt-text">Budget (USD)</label>
+                <select id="budget" name="budget" class="field-input mt-1.5">
+                  <option value="">Prefer to discuss</option>
+                  <option value="Under $300">Under $300</option>
+                  <option value="$300 - $750">$300 – $750</option>
+                  <option value="$750 - $1,500">$750 – $1,500</option>
+                  <option value="$1,500+">$1,500+</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-bold text-alt-text">Project details *</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                class="field-input mt-1.5"
+                placeholder="Tell me about your product, goal, and any reference style you like..."
+              ></textarea>
+              <p class="field-error mt-1 hidden text-xs font-semibold text-accent" data-error-for="message"></p>
+            </div>
+
+            <div>
+              <label for="link" class="block text-sm font-bold text-alt-text">Product or reference link (optional)</label>
+              <input id="link" name="link" type="url" class="field-input mt-1.5" placeholder="https://..." />
+              <p class="field-error mt-1 hidden text-xs font-semibold text-accent" data-error-for="link"></p>
+            </div>
+
+            {siteConfig.turnstileSiteKey && (
+              <div class="cf-turnstile" data-sitekey={siteConfig.turnstileSiteKey}></div>
+            )}
+
+            <p id="form-status" class="hidden rounded-xl border border-alt-border bg-alt-bg px-4 py-3 text-sm font-semibold text-alt-text" role="status" aria-live="polite"></p>
+
+            <button
+              id="form-submit-btn"
+              type="submit"
+              class="flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-accent px-6 text-sm font-extrabold uppercase tracking-wider text-accent-text transition-colors hover:bg-accent-hover disabled:opacity-60"
+            >
+              Send project enquiry ↗
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .field-input {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--alt-border);
+    background-color: var(--alt-bg);
+    color: var(--alt-text);
+    padding: 10px 14px;
+    font-size: 16px;
+    transition: border-color 150ms ease;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+</style>
+
+{siteConfig.turnstileSiteKey && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<script>
+  import { trackEvent } from '@/lib/analytics';
+
+  function setupContactForm() {
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    if (!form || form.dataset.wired === 'true') return;
+    form.dataset.wired = 'true';
+
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get('service');
+    const serviceSelect = form.querySelector<HTMLSelectElement>('#service');
+    if (serviceSelect && serviceParam && ['ai-ads', 'ai-ad', 'ugc', 'both'].includes(serviceParam)) {
+      serviceSelect.value = serviceParam === 'ai-ads' ? 'ai-ad' : serviceParam;
+    }
+
+    const statusEl = document.getElementById('form-status');
+    const submitBtn = document.getElementById('form-submit-btn') as HTMLButtonElement | null;
+
+    const showError = (field: string, msg: string) => {
+      const el = form.querySelector<HTMLElement>(`[data-error-for="${field}"]`);
+      if (el) {
+        el.textContent = msg;
+        el.classList.toggle('hidden', !msg);
+      }
+    };
+
+    const setStatus = (msg: string, ok: boolean) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.remove('hidden');
+      statusEl.style.borderColor = ok ? 'var(--accent)' : '#dc2626';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      ['name', 'email', 'message', 'link'].forEach((f) => showError(f, ''));
+
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const email = String(fd.get('email') || '').trim();
+      const message = String(fd.get('message') || '').trim();
+      const link = String(fd.get('link') || '').trim();
+
+      let hasError = false;
+      if (!name) {
+        showError('name', 'Please enter your name.');
+        hasError = true;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('email', 'Please enter a valid email address.');
+        hasError = true;
+      }
+      if (message.length < 10) {
+        showError('message', 'Please add a short note about your project (at least 10 characters).');
+        hasError = true;
+      }
+      if (link && !/^https?:\/\//i.test(link)) {
+        showError('link', 'Please include https:// at the start of the link.');
+        hasError = true;
+      }
+      if (hasError) return;
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(fd.entries())),
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          setStatus(data.error || 'Something went wrong. Please email or message on X instead.', false);
+        } else {
+          trackEvent('form_submit', { service: String(fd.get('service') || '') });
+          form.reset();
+          setStatus('Thanks! Your enquiry was received. I will reply as soon as possible.', true);
+        }
+      } catch {
+        setStatus(
+          'The form endpoint is not live in local preview yet — once deployed to Cloudflare Pages with D1 connected, submissions will save here automatically.',
+          false
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send project enquiry ↗';
+        }
+      }
+    });
+  }
+
+  setupContactForm();
+  document.addEventListener('astro:page-load', setupContactForm);
+</script>

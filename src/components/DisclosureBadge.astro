@@ -1,0 +1,27 @@
+---
+import { DISCLOSURE_LABELS } from '@/lib/projects';
+
+interface Props {
+  tags: string[];
+  overlay?: boolean;
+}
+
+const { tags, overlay = false } = Astro.props;
+const primaryTag = tags[0] ?? 'ai_video';
+const label = tags.length > 1
+  ? `${DISCLOSURE_LABELS[primaryTag] ?? primaryTag} +${tags.length - 1}`
+  : DISCLOSURE_LABELS[primaryTag] ?? primaryTag;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide',
+    overlay
+      ? 'bg-black/65 text-white backdrop-blur-sm'
+      : 'border border-border bg-surface-alt text-text',
+  ]}
+  title={`Production method: ${tags.map((t) => DISCLOSURE_LABELS[t] ?? t).join(', ')}`}
+>
+  <span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+  {label}
+</span>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found — K1RA" noIndex={true}>
+  <section class="mx-auto flex max-w-4xl flex-col items-start justify-center px-4 py-24 sm:px-6 lg:px-8">
+    <p class="text-xs font-extrabold uppercase tracking-widest text-accent-soft-text">
+      Error 404
+    </p>
+    <h1 class="font-display-punch mt-3 text-[clamp(3.2rem,10vw,6.5rem)] text-text">
+      Cut <span class="text-accent">not found.</span>
+    </h1>
+    <p class="mt-5 max-w-lg text-base leading-relaxed text-muted">
+      The page you are looking for moved or does not exist. Head back to the reel wall or start a project directly.
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/work"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-accent px-6 text-sm font-extrabold uppercase tracking-wide text-accent-text transition-colors hover:bg-accent-hover"
+      >
+        See my work
+      </a>
+      <a
+        href="/"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-border bg-surface px-6 text-sm font-bold text-text transition-colors hover:bg-surface-alt"
+      >
+        Back home
+      </a>
+    </div>
+  </section>
+</BaseLayout>

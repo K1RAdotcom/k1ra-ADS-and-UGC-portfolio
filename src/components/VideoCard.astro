@@ -1,0 +1,185 @@
+---
+import DisclosureBadge from './DisclosureBadge.astro';
+import { CATEGORY_LABELS, TONE_GRADIENTS, type ProjectEntry } from '@/lib/projects';
+import { resolveMediaUrl } from '@/lib/contactLinks';
+
+interface Props {
+  project: ProjectEntry;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const { data, id } = project;
+const primaryFormat = data.formats[0];
+const posterSrc = resolveMediaUrl(data.posterUrl || primaryFormat?.posterUrl);
+const previewSrc = resolveMediaUrl(primaryFormat?.previewUrl);
+const fullSrc = resolveMediaUrl(primaryFormat?.videoUrl);
+const bgGradient = TONE_GRADIENTS[data.placeholderTone] ?? TONE_GRADIENTS.ember;
+const href = `/work/${id}`;
+const formatsSummary = data.formats.map((f) => f.ratio).join(' · ');
+---
+
+<article
+  class="group flex flex-col gap-2.5"
+  data-video-card
+  data-category={data.category}
+  data-formats={data.formats.map((f) => f.ratio).join(',')}
+  data-platforms={data.platforms.join(',')}
+>
+  <div
+    class="relative aspect-[9/15] w-full overflow-hidden rounded-2xl border border-border bg-surface-alt transition-transform duration-300 group-hover:-translate-y-0.5"
+    style={!posterSrc ? `background:${bgGradient}` : undefined}
+    data-card-media
+  >
+    {posterSrc ? (
+      <img
+        src={posterSrc}
+        alt={`${data.title} — ${CATEGORY_LABELS[data.category]}`}
+        width="540"
+        height="900"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    ) : (
+      <div class="reel-placeholder flex h-full w-full flex-col items-center justify-center px-4 text-center text-white" style={`background:${bgGradient}`}>
+        <div class="flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-white/15 backdrop-blur-sm transition-transform duration-200 group-hover:scale-105">
+          <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+        </div>
+        <span class="mt-3 text-xs font-bold tracking-wide opacity-90">
+          [Video Placeholder]
+        </span>
+        <span class="mt-1 text-[11px] opacity-70">{formatsSummary}</span>
+      </div>
+    )}
+
+    {(previewSrc || fullSrc) && (
+      <video
+        class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-200 data-[playing=true]:opacity-100"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={posterSrc || undefined}
+        data-preview-video
+        data-preview-src={previewSrc || fullSrc}
+        data-video-title={data.title}
+        aria-label={`${data.title} video preview`}
+      ></video>
+    )}
+
+    <!-- Top Metadata Overlay -->
+    <div class="pointer-events-none absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+      <DisclosureBadge tags={data.disclosure} overlay={true} />
+      <span class="rounded-md bg-black/60 px-2 py-1 text-[11px] font-bold tabular-nums text-white backdrop-blur-sm">
+        {data.duration}
+      </span>
+    </div>
+
+    <!-- Bottom Action Bar -->
+    <div class="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
+      <a
+        href={href}
+        data-track="case_study_open"
+        data-track-label={data.title}
+        class="inline-flex min-h-[36px] items-center rounded-full bg-black/65 px-3 text-[11px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-accent"
+      >
+        {data.isConcept ? 'Concept' : data.label} →
+      </a>
+
+      {(previewSrc || fullSrc) && (
+        <button
+          type="button"
+          data-card-toggle
+          aria-label={`Play preview for ${data.title}`}
+          class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-accent"
+        >
+          <svg class="h-3.5 w-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+        </button>
+      )}
+    </div>
+  </div>
+
+  <!-- Card Text -->
+  <div class="min-w-0 px-0.5">
+    <a
+      href={href}
+      data-track="case_study_open"
+      data-track-label={data.title}
+      class:list={[
+        'block font-bold text-text transition-colors hover:text-accent-soft-text',
+        compact ? 'text-sm leading-snug' : 'text-base leading-snug',
+      ]}
+    >
+      {data.title}
+    </a>
+    <p class="mt-0.5 text-xs text-muted">
+      {CATEGORY_LABELS[data.category]} · {formatsSummary}
+    </p>
+  </div>
+</article>
+
+<script>
+  function wireVideoCards() {
+    const cards = document.querySelectorAll<HTMLElement>('[data-video-card]');
+    cards.forEach((card) => {
+      if (card.dataset.wired === 'true') return;
+      card.dataset.wired = 'true';
+
+      const video = card.querySelector<HTMLVideoElement>('[data-preview-video]');
+      const toggleBtn = card.querySelector<HTMLButtonElement>('[data-card-toggle]');
+      if (!video) return;
+
+      const src = video.dataset.previewSrc;
+      const loadAndPlay = (withSound = false) => {
+        if (src && !video.src) {
+          video.src = src;
+        }
+        video.muted = !withSound;
+        video.dataset.playing = 'true';
+        video.play().catch(() => {});
+      };
+
+      const stopPreview = () => {
+        video.pause();
+        video.dataset.playing = 'false';
+      };
+
+      // Hover preview on desktop pointers only
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (canHover) {
+        card.addEventListener('mouseenter', () => loadAndPlay(false));
+        card.addEventListener('mouseleave', stopPreview);
+      }
+
+      // Tap button plays/toggles sound cleanly on both mobile & desktop
+      toggleBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (video.paused) {
+          loadAndPlay(true);
+          toggleBtn.setAttribute('aria-label', 'Mute and pause preview');
+        } else if (video.muted) {
+          video.muted = false;
+          toggleBtn.setAttribute('aria-label', 'Pause preview');
+        } else {
+          stopPreview();
+          toggleBtn.setAttribute('aria-label', 'Play preview');
+        }
+      });
+
+      video.addEventListener('pause', () => {
+        if (video.paused) {
+          video.dataset.playing = 'false';
+        }
+      });
+    });
+  }
+
+  wireVideoCards();
+  document.addEventListener('astro:page-load', wireVideoCards);
+</script>

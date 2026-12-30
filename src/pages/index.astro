@@ -1,0 +1,604 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import DisclosureBadge from '@/components/DisclosureBadge.astro';
+import { siteConfig } from '@/config/site';
+import {
+  CATEGORY_LABELS,
+  DISCLOSURE_LABELS,
+  TONE_GRADIENTS,
+  getPublishedProjects,
+  getPublishedTestimonials,
+} from '@/lib/projects';
+import { buildMailtoHref, resolveMediaUrl } from '@/lib/contactLinks';
+
+const projects = await getPublishedProjects();
+const testimonials = await getPublishedTestimonials();
+
+const heroPoster = resolveMediaUrl(siteConfig.heroReel.posterUrl);
+const heroMp4 = resolveMediaUrl(siteConfig.heroReel.videoUrlMp4);
+const heroWebm = resolveMediaUrl(siteConfig.heroReel.videoUrlWebm);
+const leftCard = projects[0];
+const rightCard = projects[1] ?? projects[0];
+
+const mailHref = buildMailtoHref();
+
+// Duplicate cards for seamless marquee loop
+const marqueeItems = [...projects, ...projects, ...projects].slice(0, Math.max(8, projects.length * 2));
+
+const processSteps = [
+  { num: '01', label: 'Brief' },
+  { num: '02', label: 'Script' },
+  { num: '03', label: 'First Cut' },
+  { num: '04', label: 'Revisions' },
+  { num: '05', label: 'Delivery' },
+];
+---
+
+<BaseLayout>
+  <!-- ══════════════ 1. HERO: Fluted Vermilion Glass + Drafting Grid + Fanned 3D Reels ══════════════ -->
+  <section class="bg-draft-grid relative overflow-x-clip bg-bg pb-16 pt-4 text-text sm:pb-24 sm:pt-8">
+    <!-- Pure CSS atmospheric studio glow + ribbed fluted glass -->
+    <div class="pointer-events-none absolute inset-0" style="background: var(--hero-glow);" aria-hidden="true"></div>
+    <div class="bg-fluted-glass pointer-events-none absolute inset-0 opacity-85" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Corner Editorial Metadata -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
+        <span>[ 2026 ] · Solo AI Creative Studio</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" aria-hidden="true"></span>
+          AI Ads &amp; UGC Only
+          <svg class="spin-slow h-5 w-5 text-text opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"></path>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Layered Giant Type BEHIND Fanned 3D Reel Stack -->
+      <div class="relative pb-4 pt-8 text-center sm:pt-12">
+        <div class="relative z-0 select-none">
+          <h1 class="font-display-punch text-[clamp(2.8rem,9.5vw,7.4rem)] leading-[0.86] text-text">
+            Make them <span class="font-serif-italic text-[1.14em] text-accent">stop</span>
+          </h1>
+          <p class="font-display-punch -mt-1 text-[clamp(2.3rem,8vw,6.2rem)] leading-[0.9] text-text opacity-15" aria-hidden="true">
+            Watch &amp; buy
+          </p>
+        </div>
+
+        <!-- 4 Floating Glass Node Callout Pills (Desktop) -->
+        <div class="drift-a absolute left-[1%] top-[22%] z-20 hidden lg:block">
+          <div class="relative rounded-full border px-4 py-2 text-xs font-bold text-text backdrop-blur-md" style="background-color: var(--glass-bg); border-color: var(--glass-border);">
+            <span class="absolute -top-1 left-2.5 h-2 w-2 rounded-full bg-text shadow-[0_0_8px_var(--accent)]" aria-hidden="true"></span>
+            AI Video Ads
+          </div>
+        </div>
+        <div class="drift-b absolute right-[2%] top-[18%] z-20 hidden lg:block">
+          <div class="relative rounded-full border px-4 py-2 text-xs font-bold text-text backdrop-blur-md" style="background-color: var(--glass-bg); border-color: var(--glass-border);">
+            <span class="absolute -top-1 right-2.5 h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" aria-hidden="true"></span>
+            UGC Video
+          </div>
+        </div>
+        <div class="drift-b absolute bottom-[24%] left-[4%] z-20 hidden lg:block">
+          <div class="relative rounded-full border px-4 py-2 text-[11px] font-bold text-muted backdrop-blur-md" style="background-color: var(--glass-bg); border-color: var(--glass-border);">
+            <span class="absolute -top-1 left-2.5 h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+            9:16 · 1:1 · 16:9
+          </div>
+        </div>
+        <div class="drift-a absolute bottom-[26%] right-[4%] z-20 hidden lg:block">
+          <div class="relative rounded-full border px-4 py-2 text-[11px] font-bold text-muted backdrop-blur-md" style="background-color: var(--glass-bg); border-color: var(--glass-border);">
+            <span class="absolute -top-1 right-2.5 h-2 w-2 rounded-full bg-text" aria-hidden="true"></span>
+            AI Disclosure ✓
+          </div>
+        </div>
+
+        <!-- Interactive Fanned 3-Card Vertical Reel Stack -->
+        <div
+          id="hero-reel-stack"
+          role="button"
+          tabindex="0"
+          aria-label="Toggle fanned reel stack preview"
+          class="reel-stack relative z-10 -mt-7 flex min-h-[250px] cursor-pointer items-center justify-center sm:-mt-12 sm:min-h-[340px]"
+        >
+          <!-- Left Card -->
+          <div
+            class="rc-left flex aspect-[9/15] w-[112px] flex-col justify-between rounded-[20px] border border-white/25 p-2.5 text-left text-white shadow-[0_24px_50px_rgba(0,0,0,0.45)] sm:w-[164px] sm:p-3.5"
+            style={`background: ${TONE_GRADIENTS[leftCard?.data.placeholderTone ?? 'ember']}`}
+          >
+            <span class="w-fit rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-extrabold tracking-wide backdrop-blur-sm sm:text-[10px]">
+              {DISCLOSURE_LABELS[leftCard?.data.disclosure[0] ?? 'ai_video']}
+            </span>
+            <div>
+              <p class="text-[10px] font-extrabold leading-tight sm:text-xs">
+                {leftCard?.data.isConcept ? 'Concept Ad' : leftCard?.data.label}
+              </p>
+              <p class="mt-0.5 text-[9px] opacity-75 sm:text-[10px]">9:16 · {leftCard?.data.duration ?? '0:24'}</p>
+            </div>
+          </div>
+
+          <!-- Center Hero Showreel Card -->
+          <div
+            class="rc-mid relative z-20 flex aspect-[9/15] w-[146px] flex-col justify-between overflow-hidden rounded-[24px] border border-white/35 p-3 text-left text-white shadow-[0_32px_72px_rgba(0,0,0,0.55),0_0_0_1px_rgba(255,87,43,0.3)] sm:w-[204px] sm:p-4"
+            style={!heroPoster ? `background: ${TONE_GRADIENTS.copper}` : undefined}
+          >
+            {heroPoster && (
+              <img
+                src={heroPoster}
+                alt="K1RA showreel poster frame"
+                width="540"
+                height="900"
+                fetchpriority="high"
+                class="absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            {(heroWebm || heroMp4) && (
+              <video
+                class="absolute inset-0 h-full w-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                poster={heroPoster || undefined}
+                data-video-title="K1RA Hero Showreel"
+              >
+                {heroWebm && <source src={heroWebm} type="video/webm" />}
+                {heroMp4 && <source src={heroMp4} type="video/mp4" />}
+              </video>
+            )}
+            <div class="relative z-10 flex items-center justify-between gap-1">
+              <span class="rounded-full bg-accent px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-white sm:px-2.5 sm:text-[10px]">
+                Showreel
+              </span>
+              <span class="rounded bg-black/50 px-1.5 py-0.5 text-[9px] font-bold tabular-nums backdrop-blur-sm">
+                {siteConfig.heroReel.duration}
+              </span>
+            </div>
+            <div class="relative z-10 text-center">
+              <div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-white/20 backdrop-blur-sm sm:h-12 sm:w-12">
+                <svg class="ml-0.5 h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </div>
+              <p class="mt-2 text-[11px] font-extrabold sm:text-xs">Best Cuts Loop</p>
+              <p class="text-[9px] opacity-80 sm:text-[10px]">Hover or tap to fan</p>
+            </div>
+            <div class="relative z-10 flex items-center justify-between text-[9px] opacity-85 sm:text-[10px]">
+              <span>&lt;2 MB muted</span>
+              <span>Still fallback</span>
+            </div>
+          </div>
+
+          <!-- Right Card -->
+          <div
+            class="rc-right flex aspect-[9/15] w-[112px] flex-col justify-between rounded-[20px] border border-white/25 p-2.5 text-left text-white shadow-[0_24px_50px_rgba(0,0,0,0.45)] sm:w-[164px] sm:p-3.5"
+            style={`background: ${TONE_GRADIENTS[rightCard?.data.placeholderTone ?? 'slate']}`}
+          >
+            <span class="w-fit rounded-full bg-black/55 px-2 py-0.5 text-[9px] font-extrabold tracking-wide backdrop-blur-sm sm:text-[10px]">
+              {DISCLOSURE_LABELS[rightCard?.data.disclosure[0] ?? 'filmed']}
+            </span>
+            <div>
+              <p class="text-[10px] font-extrabold leading-tight sm:text-xs">
+                {rightCard?.data.isConcept ? 'Concept UGC' : rightCard?.data.label}
+              </p>
+              <p class="mt-0.5 text-[9px] opacity-75 sm:text-[10px]">9:16 · {rightCard?.data.duration ?? '0:22'}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Subline + Primary Actions -->
+        <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+          Solo AI creative studio focused strictly on <strong class="text-text">AI video ads</strong> and <strong class="text-text">UGC video</strong> for TikTok, Reels, Shorts, and Meta. Honest disclosure on every cut.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="/contact"
+            data-track="start_project_click"
+            data-track-label="hero"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-6 text-xs font-extrabold uppercase tracking-wider text-accent-text shadow-lg transition-colors hover:bg-accent-hover sm:text-sm"
+          >
+            Start a project
+          </a>
+          <a
+            href="#projects"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-full border px-6 text-xs font-bold text-text backdrop-blur-md transition-colors hover:bg-surface-alt sm:text-sm"
+            style="background-color: var(--glass-bg); border-color: var(--glass-border);"
+          >
+            View project deck ↓
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Edge-to-Edge Scrolling Concept Filmstrip -->
+    <div class="relative z-10 mt-10 overflow-hidden py-3" aria-label="Featured concept filmstrip">
+      <div class="marquee-track">
+        {marqueeItems.map((proj) => {
+          const poster = resolveMediaUrl(proj.data.posterUrl);
+          return (
+            <a
+              href={`/work/${proj.id}`}
+              data-track="case_study_open"
+              data-track-label={`marquee:${proj.id}`}
+              class="mr-3.5 flex aspect-[9/13] w-[160px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-border p-3 text-white transition-transform duration-200 hover:-translate-y-1 sm:w-[196px]"
+              style={poster ? undefined : `background: ${TONE_GRADIENTS[proj.data.placeholderTone]}`}
+            >
+              <span class="w-fit rounded-full bg-black/55 px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider backdrop-blur-sm">
+                {DISCLOSURE_LABELS[proj.data.disclosure[0]]}
+              </span>
+              <div>
+                <p class="text-xs font-extrabold leading-snug">{proj.data.title}</p>
+                <p class="mt-0.5 text-[10px] opacity-75">
+                  {proj.data.duration} · {proj.data.isConcept ? 'Concept' : proj.data.label}
+                </p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 3. CONTRASTING SLIDING SHEET: SERVICES ══════════════ -->
+  <section id="services" class="relative z-10 -mt-6 bg-bg">
+    <div class="rounded-t-[30px] border-t border-alt-border bg-alt-bg px-4 pb-20 pt-14 text-alt-text shadow-[0_-20px_60px_rgba(0,0,0,0.22)] sm:rounded-t-[40px] sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.12em] text-accent">
+              ● What I Make (2 Services Only)
+            </p>
+            <h2
+              class="font-display-punch stroke-heading mt-2 text-[clamp(2.8rem,9vw,6.4rem)]"
+              style="--heading-fill: var(--alt-text); color: var(--stroke-alt);"
+            >
+              Services
+            </h2>
+          </div>
+          <a
+            href="/services"
+            class="inline-flex min-h-[44px] items-center text-sm font-bold text-alt-text underline underline-offset-4 transition-colors hover:text-accent"
+          >
+            Compare full details →
+          </a>
+        </div>
+
+        <div class="mt-10 border-t border-alt-border">
+          <a
+            href="/services#ai-ads"
+            class="group grid grid-cols-1 gap-4 border-b border-alt-border py-8 transition-opacity hover:opacity-85 md:grid-cols-12 md:items-center"
+          >
+            <div class="flex items-baseline gap-4 md:col-span-5">
+              <span class="font-display-punch text-2xl text-accent sm:text-4xl">01</span>
+              <h3 class="font-display-punch text-2xl text-alt-text sm:text-4xl">AI Video Ads</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-alt-muted md:col-span-4">
+              Concept, hook script, AI-generated scenes, pacing, sound design, and final export ready for paid social testing.
+            </p>
+            <div class="flex items-center justify-between md:col-span-3 md:flex-col md:items-end md:gap-1">
+              <span class="text-base font-extrabold text-alt-text">{siteConfig.pricing.aiVideoAdsFrom}</span>
+              <span class="text-xs font-bold text-accent">9:16 · 1:1 · 16:9 →</span>
+            </div>
+          </a>
+
+          <a
+            href="/services#ugc"
+            class="group grid grid-cols-1 gap-4 border-b border-alt-border py-8 transition-opacity hover:opacity-85 md:grid-cols-12 md:items-center"
+          >
+            <div class="flex items-baseline gap-4 md:col-span-5">
+              <span class="font-display-punch text-2xl text-accent sm:text-4xl">02</span>
+              <h3 class="font-display-punch text-2xl text-alt-text sm:text-4xl">UGC Video</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-alt-muted md:col-span-4">
+              Native creator-style vertical content crafted to blend into TikTok, Reels, Shorts, and Meta feeds.
+            </p>
+            <div class="flex items-center justify-between md:col-span-3 md:flex-col md:items-end md:gap-1">
+              <span class="text-base font-extrabold text-alt-text">{siteConfig.pricing.ugcVideoFrom}</span>
+              <span class="text-xs font-bold text-accent">TikTok · Reels · Shorts →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 4. STICKY STACKING PROJECTS DECK ══════════════ -->
+  <section id="projects" class="relative z-20 -mt-7 bg-alt-bg">
+    <div class="rounded-t-[30px] border-t border-border bg-bg px-4 pb-24 pt-14 text-text shadow-[0_-20px_60px_rgba(0,0,0,0.28)] sm:rounded-t-[40px] sm:px-6 sm:pb-28 sm:pt-20 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.12em] text-accent">
+              ● Scroll to Stack Cards
+            </p>
+            <h2
+              class="font-display-punch stroke-heading mt-2 text-[clamp(2.8rem,9vw,6.4rem)]"
+              style="--heading-fill: var(--text); color: var(--stroke-primary);"
+            >
+              Projects
+            </h2>
+          </div>
+          <a
+            href="/work"
+            class="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-5 text-xs font-extrabold uppercase tracking-wider text-text transition-colors hover:bg-surface-alt"
+          >
+            Filter all work →
+          </a>
+        </div>
+
+        <!-- Sticky Stacking Index-Tab Cards (parent uses overflow-x: clip!) -->
+        <div class="flex flex-col gap-7 pb-8">
+          {projects.slice(0, 6).map((project, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            const poster = resolveMediaUrl(project.data.posterUrl);
+            const firstHookLine = project.data.script.split('\n').find((l) => l.trim()) ?? '';
+            const formats = project.data.formats.map((f) => f.ratio).join(' · ');
+            return (
+              <article
+                class="sticky overflow-hidden rounded-[26px] border border-border bg-surface shadow-[0_-10px_36px_rgba(0,0,0,0.22)]"
+                style={`top: ${74 + idx * 42}px; z-index: ${10 + idx};`}
+              >
+                <!-- Index Tab Header (stays peeking when next card stacks on top) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-5 py-4 sm:px-7">
+                  <div class="flex items-center gap-4 min-w-0">
+                    <span class="font-display-punch text-xl text-accent sm:text-2xl">{num}</span>
+                    <div class="min-w-0">
+                      <h3 class="truncate text-sm font-extrabold text-text sm:text-base">
+                        {project.data.title}
+                      </h3>
+                      <p class="text-xs font-semibold text-muted">
+                        {project.data.isConcept ? 'Concept' : project.data.label} · {CATEGORY_LABELS[project.data.category]}
+                      </p>
+                    </div>
+                  </div>
+                  <a
+                    href={`/work/${project.id}`}
+                    data-track="case_study_open"
+                    data-track-label={project.data.title}
+                    class="inline-flex min-h-[38px] shrink-0 items-center rounded-full border border-border bg-surface-alt px-4 text-[11px] font-extrabold uppercase tracking-wider text-text transition-colors hover:border-accent hover:bg-accent hover:text-accent-text"
+                  >
+                    Watch case study ↗
+                  </a>
+                </div>
+
+                <!-- Card Body -->
+                <div class="grid grid-cols-1 gap-4 p-4 sm:p-6 md:grid-cols-12">
+                  <a
+                    href={`/work/${project.id}`}
+                    class="group relative flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-2xl border border-border p-4 text-white md:col-span-7"
+                    style={poster ? undefined : `background: ${TONE_GRADIENTS[project.data.placeholderTone]}`}
+                  >
+                    {poster && (
+                      <img
+                        src={poster}
+                        alt={project.data.title}
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    )}
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                      <DisclosureBadge tags={project.data.disclosure} overlay={true} />
+                      <span class="rounded-md bg-black/60 px-2 py-1 text-[11px] font-bold tabular-nums backdrop-blur-sm">
+                        {project.data.duration}
+                      </span>
+                    </div>
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold">
+                        ▶ Open player &amp; script
+                      </span>
+                      <span class="text-[11px] font-semibold opacity-80">{formats}</span>
+                    </div>
+                  </a>
+
+                  <div class="flex flex-col justify-between gap-4 md:col-span-5">
+                    <div class="flex-1 rounded-2xl border border-border bg-surface-alt p-5">
+                      <p class="text-[10px] font-extrabold uppercase tracking-widest text-accent-soft-text">
+                        Script Hook Preview
+                      </p>
+                      <p class="mt-2.5 text-sm italic leading-relaxed text-text">
+                        {firstHookLine}
+                      </p>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 px-1 text-xs font-bold text-muted">
+                      <span>Formats: {formats}</span>
+                      <span class="text-accent-soft-text">
+                        {project.data.result ? project.data.result.value : 'Concept — no fake metrics'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 5. ABOUT + INTERACTIVE 3D FOLDERS + PROCESS ══════════════ -->
+  <section id="about" class="relative z-30 -mt-7 bg-bg">
+    <div class="rounded-t-[30px] border-t border-alt-border bg-alt-bg px-4 pb-20 pt-14 text-alt-text sm:rounded-t-[40px] sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+      <div class="mx-auto max-w-6xl">
+        <div class="text-center">
+          <h2
+            class="font-display-punch stroke-heading text-[clamp(2.6rem,8vw,5.6rem)]"
+            style="--heading-fill: var(--alt-text); color: var(--stroke-alt);"
+          >
+            About <span class="font-serif-italic text-[1.12em] text-accent" style="-webkit-text-stroke: 0;">me</span>
+          </h2>
+          <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-alt-muted">
+            One solo creator directing your hooks, visuals, and final exports — no account managers, no design fluff, honest AI disclosure on every cut.
+          </p>
+
+          <!-- Tactile App-Style Tool Chips -->
+          <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+            {['AI Video', 'Voice', 'Script', 'Edit', 'Sound', 'Color'].map((tool) => (
+              <span class="rounded-xl border border-alt-border bg-alt-surface px-4 py-2 text-xs font-extrabold text-alt-text shadow-sm">
+                {tool}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <!-- Two Interactive 3D Tactile Archive Folders -->
+        <div class="mx-auto mt-16 grid max-w-3xl grid-cols-1 gap-14 sm:grid-cols-2 sm:gap-10">
+          <a
+            href="/work?category=ad"
+            class="folder-wrap relative mx-auto block h-[210px] w-full max-w-[350px]"
+            aria-label="Open AI Video Ads folder"
+          >
+            <div class="absolute left-0 top-0 h-7 w-32 rounded-t-xl border border-b-0" style="background: var(--folder-back); border-color: var(--folder-border);"></div>
+            <div class="absolute inset-x-0 bottom-0 top-5 rounded-b-2xl rounded-tr-2xl border" style="background: var(--folder-back); border-color: var(--folder-border);"></div>
+            <div class="fp-1 absolute left-[calc(50%-42px)] top-9 h-[122px] w-[84px] -translate-x-5 -translate-y-1.5 -rotate-6 rounded-xl border border-white/25" style={`background: ${TONE_GRADIENTS.ember}`}></div>
+            <div class="fp-2 absolute left-[calc(50%-42px)] top-8 h-[122px] w-[84px] -translate-y-2.5 rounded-xl border border-white/30" style={`background: ${TONE_GRADIENTS.copper}`}></div>
+            <div class="fp-3 absolute left-[calc(50%-42px)] top-9 h-[122px] w-[84px] translate-x-5 -translate-y-1.5 rotate-6 rounded-xl border border-white/25" style={`background: ${TONE_GRADIENTS.slate}`}></div>
+            <div
+              class="folder-front absolute inset-x-0 bottom-0 top-12 flex flex-col justify-between rounded-2xl border p-5 shadow-2xl"
+              style="background: var(--folder-front); border-color: var(--folder-border); color: var(--folder-text);"
+            >
+              <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--folder-muted);">
+                <span>01 · Archive</span>
+                <span>{siteConfig.pricing.aiVideoAdsFrom}</span>
+              </div>
+              <div>
+                <p class="font-display-punch text-2xl">AI Video Ads</p>
+                <p class="mt-1.5 text-xs font-extrabold text-accent">9:16 · 1:1 · 16:9 → Open</p>
+              </div>
+            </div>
+          </a>
+
+          <a
+            href="/work?category=ugc"
+            class="folder-wrap relative mx-auto block h-[210px] w-full max-w-[350px]"
+            aria-label="Open UGC Video folder"
+          >
+            <div class="absolute left-0 top-0 h-7 w-32 rounded-t-xl border border-b-0" style="background: var(--folder-back); border-color: var(--folder-border);"></div>
+            <div class="absolute inset-x-0 bottom-0 top-5 rounded-b-2xl rounded-tr-2xl border" style="background: var(--folder-back); border-color: var(--folder-border);"></div>
+            <div class="fp-1 absolute left-[calc(50%-42px)] top-9 h-[122px] w-[84px] -translate-x-5 -translate-y-1.5 -rotate-6 rounded-xl border border-white/25" style={`background: ${TONE_GRADIENTS.stone}`}></div>
+            <div class="fp-2 absolute left-[calc(50%-42px)] top-8 h-[122px] w-[84px] -translate-y-2.5 rounded-xl border border-white/30" style={`background: ${TONE_GRADIENTS.ember}`}></div>
+            <div class="fp-3 absolute left-[calc(50%-42px)] top-9 h-[122px] w-[84px] translate-x-5 -translate-y-1.5 rotate-6 rounded-xl border border-white/25" style={`background: ${TONE_GRADIENTS.copper}`}></div>
+            <div
+              class="folder-front absolute inset-x-0 bottom-0 top-12 flex flex-col justify-between rounded-2xl border p-5 shadow-2xl"
+              style="background: var(--folder-front); border-color: var(--folder-border); color: var(--folder-text);"
+            >
+              <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--folder-muted);">
+                <span>02 · Archive</span>
+                <span>{siteConfig.pricing.ugcVideoFrom}</span>
+              </div>
+              <div>
+                <p class="font-display-punch text-2xl">UGC Video</p>
+                <p class="mt-1.5 text-xs font-extrabold text-accent">TikTok · Reels · Shorts → Open</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 5-Step Process Strip -->
+        <div class="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-alt-border pt-7 text-xs font-extrabold sm:text-sm">
+          <span class="uppercase tracking-widest text-accent">Process</span>
+          {processSteps.map((step, i) => (
+            <>
+              <span class="text-alt-text">{step.num} {step.label}</span>
+              {i < processSteps.length - 1 && <span class="text-alt-muted" aria-hidden="true">→</span>}
+            </>
+          ))}
+        </div>
+
+        <!-- Conditional Testimonials (Hidden cleanly until real quotes exist) -->
+        {testimonials.length > 0 && (
+          <div class="mt-14 grid grid-cols-1 gap-5 border-t border-alt-border pt-12 md:grid-cols-2">
+            {testimonials.map((item) => (
+              <blockquote class="rounded-2xl border border-alt-border bg-alt-surface p-6">
+                <p class="text-base leading-relaxed text-alt-text">&ldquo;{item.data.quote}&rdquo;</p>
+                <footer class="mt-4 text-xs font-bold text-alt-muted">
+                  {item.data.author} · {item.data.role}{item.data.brand ? ` — ${item.data.brand}` : ''}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 6. ROUNDED CONTACT DRAWER ══════════════ -->
+  <section id="contact-cta" class="relative z-40 -mt-7 bg-alt-bg">
+    <div class="rounded-t-[30px] border-t border-border bg-bg px-4 pb-16 pt-14 text-text shadow-[0_-18px_50px_rgba(0,0,0,0.2)] sm:rounded-t-[40px] sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-display-punch text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.9]">
+            Let&apos;s get in <span class="font-serif-italic text-[1.12em] text-accent">touch</span>
+          </h2>
+          <p class="mt-4 max-w-lg text-base leading-relaxed text-muted">
+            Tell me about your AI video ad or UGC project. I reply directly by email or X DM — {siteConfig.contact.replyTime.toLowerCase()}.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/contact"
+              data-track="start_project_click"
+              data-track-label="final_drawer"
+              class="inline-flex min-h-[50px] items-center justify-center rounded-full bg-accent px-7 text-xs font-extrabold uppercase tracking-wider text-accent-text transition-colors hover:bg-accent-hover sm:text-sm"
+            >
+              Open project brief form ↗
+            </a>
+            <a
+              href={siteConfig.contact.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="x_click"
+              data-track-label="final_drawer"
+              class="inline-flex min-h-[50px] items-center justify-center rounded-full border border-border bg-surface px-6 text-xs font-bold text-text transition-colors hover:bg-surface-alt sm:text-sm"
+            >
+              DM on X ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-border bg-surface p-6 lg:col-span-5">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-muted">Direct Channels</p>
+          <a
+            href={mailHref}
+            data-track="email_click"
+            data-track-label="final_drawer"
+            class="flex min-h-[48px] items-center justify-between rounded-xl border border-border bg-bg px-4 text-sm font-bold text-text transition-colors hover:border-accent"
+          >
+            <span class="truncate">{siteConfig.contact.email}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href={siteConfig.contact.xUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="x_click"
+            data-track-label="final_drawer"
+            class="flex min-h-[48px] items-center justify-between rounded-xl border border-border bg-bg px-4 text-sm font-bold text-text transition-colors hover:border-accent"
+          >
+            <span>X ({siteConfig.contact.xHandle})</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function setupHeroStack() {
+    const stack = document.getElementById('hero-reel-stack');
+    if (!stack || stack.dataset.wired === 'true') return;
+    stack.dataset.wired = 'true';
+
+    const toggle = () => stack.classList.toggle('is-spread');
+    stack.addEventListener('click', toggle);
+    stack.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
+    });
+  }
+
+  setupHeroStack();
+  document.addEventListener('astro:page-load', setupHeroStack);
+</script>

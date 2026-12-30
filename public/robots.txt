@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://k1ra-portfolio.pages.dev/sitemap-index.xml

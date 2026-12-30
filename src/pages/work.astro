@@ -1,0 +1,219 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoCard from '@/components/VideoCard.astro';
+import { getPublishedProjects, PLATFORM_LABELS } from '@/lib/projects';
+
+const projects = await getPublishedProjects();
+---
+
+<BaseLayout
+  title="Work — K1RA"
+  description="Filter AI video ads and UGC video concepts by category, aspect ratio (9:16, 1:1, 16:9), and platform."
+>
+  <!-- Atmospheric Hero with Fluted Vermilion Glass + Drafting Grid -->
+  <section class="bg-draft-grid relative overflow-x-clip bg-bg pb-20 pt-8 text-text sm:pb-24 sm:pt-12">
+    <div class="pointer-events-none absolute inset-0" style="background: var(--hero-glow);" aria-hidden="true"></div>
+    <div class="bg-fluted-glass pointer-events-none absolute inset-0 opacity-80" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.09em] text-muted">
+        <span>[ Archive ] · {projects.length} Showcase Slots</span>
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" aria-hidden="true"></span>
+          AI Ads &amp; UGC Only
+        </span>
+      </div>
+
+      <h1 class="font-display-punch mt-5 text-[clamp(2.8rem,8.5vw,6rem)] leading-[0.88] text-text">
+        Selected <span class="font-serif-italic text-[1.12em] text-accent">work</span>
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        Self-initiated pieces are honestly labelled <strong class="text-text">Concept</strong>. Hover to preview on desktop or tap the play icon on mobile. Only one video plays at a time.
+      </p>
+
+      <!-- Frosted Glass Filter Deck -->
+      <div
+        class="mt-8 space-y-4 rounded-2xl border p-4 backdrop-blur-xl sm:p-5"
+        style="background-color: var(--glass-bg); border-color: var(--glass-border);"
+        data-work-filters
+      >
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            <span class="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-muted">Category</span>
+            <button type="button" data-filter-group="category" data-filter-val="all" class="filter-chip is-active">All</button>
+            <button type="button" data-filter-group="category" data-filter-val="ad" class="filter-chip">AI Ads</button>
+            <button type="button" data-filter-group="category" data-filter-val="ugc" class="filter-chip">UGC</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by aspect ratio">
+            <span class="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-muted">Format</span>
+            <button type="button" data-filter-group="format" data-filter-val="all" class="filter-chip is-active">All</button>
+            <button type="button" data-filter-group="format" data-filter-val="9:16" class="filter-chip">9:16</button>
+            <button type="button" data-filter-group="format" data-filter-val="1:1" class="filter-chip">1:1</button>
+            <button type="button" data-filter-group="format" data-filter-val="16:9" class="filter-chip">16:9</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t pt-4" style="border-color: var(--glass-border);">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by platform">
+            <span class="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-muted">Platform</span>
+            <button type="button" data-filter-group="platform" data-filter-val="all" class="filter-chip is-active">All</button>
+            {Object.entries(PLATFORM_LABELS).map(([key, label]) => (
+              <button type="button" data-filter-group="platform" data-filter-val={key} class="filter-chip">
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <span id="work-count" class="text-xs font-extrabold text-muted" aria-live="polite">
+            Showing {projects.length} of {projects.length}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contrasting Rounded Sheet Gallery -->
+  <section class="relative z-10 -mt-8 bg-bg">
+    <div class="rounded-t-[30px] border-t border-alt-border bg-alt-bg px-4 pb-24 pt-12 text-alt-text shadow-[0_-18px_50px_rgba(0,0,0,0.22)] sm:rounded-t-[40px] sm:px-6 sm:pt-16 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div id="work-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {projects.map((project) => (
+            <div class="work-grid-item" data-card-wrap>
+              <VideoCard project={project} />
+            </div>
+          ))}
+        </div>
+
+        <div
+          id="work-empty"
+          class="hidden rounded-2xl border border-alt-border bg-alt-surface p-10 text-center"
+        >
+          <p class="text-base font-bold text-alt-text">No videos match those filters yet.</p>
+          <p class="mt-1 text-sm text-alt-muted">Try switching one filter back to All.</p>
+          <button
+            type="button"
+            id="work-reset-btn"
+            class="mt-5 inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-accent px-6 text-xs font-extrabold uppercase tracking-wider text-accent-text hover:bg-accent-hover"
+          >
+            Reset filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Ensure card title/meta inside the contrasting sheet use sheet foreground colors */
+  .work-grid-item :global(.text-text) {
+    color: var(--alt-text);
+  }
+  .work-grid-item :global(.text-muted) {
+    color: var(--alt-muted);
+  }
+  .filter-chip {
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background-color: transparent;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .filter-chip:hover {
+    background-color: var(--surface-alt);
+  }
+  .filter-chip.is-active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+</style>
+
+<script>
+  import { trackEvent } from '@/lib/analytics';
+
+  function setupWorkFilters() {
+    const filterRoot = document.querySelector<HTMLElement>('[data-work-filters]');
+    const grid = document.getElementById('work-grid');
+    const empty = document.getElementById('work-empty');
+    const countEl = document.getElementById('work-count');
+    const resetBtn = document.getElementById('work-reset-btn');
+    if (!filterRoot || !grid || filterRoot.dataset.wired === 'true') return;
+    filterRoot.dataset.wired = 'true';
+
+    const state = { category: 'all', format: 'all', platform: 'all' };
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('category')) state.category = params.get('category')!;
+    if (params.get('format')) state.format = params.get('format')!;
+    if (params.get('platform')) state.platform = params.get('platform')!;
+
+    const wraps = Array.from(grid.querySelectorAll<HTMLElement>('[data-card-wrap]'));
+    const total = wraps.length;
+
+    const applyFilters = (emitEvent = false) => {
+      filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter-group]').forEach((btn) => {
+        const group = btn.dataset.filterGroup as keyof typeof state;
+        const val = btn.dataset.filterVal || 'all';
+        const active = state[group] === val;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      let shown = 0;
+      wraps.forEach((wrap) => {
+        const card = wrap.querySelector<HTMLElement>('[data-video-card]');
+        if (!card) return;
+        const cat = card.dataset.category || '';
+        const formats = (card.dataset.formats || '').split(',');
+        const platforms = (card.dataset.platforms || '').split(',');
+
+        const okCat = state.category === 'all' || cat === state.category;
+        const okFmt = state.format === 'all' || formats.includes(state.format);
+        const okPlat = state.platform === 'all' || platforms.includes(state.platform);
+        const visible = okCat && okFmt && okPlat;
+
+        wrap.classList.toggle('hidden', !visible);
+        if (visible) shown += 1;
+      });
+
+      if (countEl) countEl.textContent = `Showing ${shown} of ${total}`;
+      if (empty) empty.classList.toggle('hidden', shown > 0);
+      grid.classList.toggle('hidden', shown === 0);
+
+      if (emitEvent) {
+        trackEvent('filter_used', {
+          category: state.category,
+          format: state.format,
+          platform: state.platform,
+        });
+      }
+    };
+
+    filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter-group]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.filterGroup as keyof typeof state;
+        state[group] = btn.dataset.filterVal || 'all';
+        applyFilters(true);
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      state.category = 'all';
+      state.format = 'all';
+      state.platform = 'all';
+      applyFilters(true);
+    });
+
+    applyFilters(false);
+  }
+
+  setupWorkFilters();
+  document.addEventListener('astro:page-load', setupWorkFilters);
+</script>

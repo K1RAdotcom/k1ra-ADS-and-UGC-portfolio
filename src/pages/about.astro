@@ -1,0 +1,95 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title="About — K1RA"
+  description="Meet the solo creator behind K1RA, an AI video ads and UGC studio built on clarity and honest disclosure."
+>
+  <section class="bg-draft-grid relative overflow-x-clip bg-bg pb-20 pt-8 text-text sm:pb-24 sm:pt-12">
+    <div class="pointer-events-none absolute inset-0" style="background: var(--hero-glow);" aria-hidden="true"></div>
+    <div class="bg-fluted-glass pointer-events-none absolute inset-0 opacity-80" aria-hidden="true"></div>
+
+    <div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.12em] text-accent">
+        ● About K1RA
+      </p>
+      <h1 class="font-display-punch mt-4 text-[clamp(2.8rem,8.5vw,6rem)] leading-[0.88] text-text">
+        Built by one <span class="font-serif-italic text-[1.12em] text-accent">creator</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="relative z-10 -mt-8 bg-bg">
+    <div class="rounded-t-[30px] border-t border-alt-border bg-alt-bg px-4 pb-24 pt-12 text-alt-text shadow-[0_-18px_50px_rgba(0,0,0,0.22)] sm:rounded-t-[40px] sm:px-6 sm:pt-16 lg:px-8">
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="space-y-5 text-base leading-relaxed text-alt-muted lg:col-span-7">
+          <p class="text-lg font-medium text-alt-text">
+            [Replace with your short personal intro: who you are, how you got into AI video ads and UGC, and what kind of brands you love working with.]
+          </p>
+          <p>
+            K1RA stays intentionally small and focused. Instead of juggling unrelated design or software work, every project goes straight into one of two lanes: <strong class="text-alt-text">AI video ads</strong> or <strong class="text-alt-text">UGC video</strong>.
+          </p>
+          <p>
+            Working directly with me means fast iteration, clear communication, and zero account-manager telephone.
+          </p>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            {['AI Video', 'Voice', 'Script', 'Edit', 'Sound', 'Color'].map((tool) => (
+              <span class="rounded-xl border border-alt-border bg-alt-surface px-4 py-2 text-xs font-extrabold text-alt-text shadow-sm">
+                {tool}
+              </span>
+            ))}
+          </div>
+
+          <div class="rounded-2xl border border-alt-border bg-alt-surface p-6">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-accent">
+              Transparency &amp; AI Disclosure
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-alt-text">
+              Every project in this portfolio labels how it was made — whether AI-generated video, filmed footage, AI voice, AI avatar, or a hybrid edit — in line with platform disclosure expectations. Self-initiated showcase pieces are always marked <strong>Concept</strong>.
+            </p>
+          </div>
+        </div>
+
+        <aside class="space-y-4 lg:col-span-5">
+          <div class="rounded-2xl border border-alt-border bg-alt-surface p-6">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-alt-muted">Quick Facts</h2>
+            <dl class="mt-4 space-y-3 text-sm">
+              <div class="flex justify-between gap-4 border-b border-alt-border pb-3">
+                <dt class="text-alt-muted">Focus</dt>
+                <dd class="font-bold text-alt-text">AI Ads &amp; UGC</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-alt-border pb-3">
+                <dt class="text-alt-muted">Setup</dt>
+                <dd class="font-bold text-alt-text">Solo creative studio</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-alt-border pb-3">
+                <dt class="text-alt-muted">Timezone</dt>
+                <dd class="font-bold text-alt-text">{siteConfig.location}</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-alt-muted">Updates</dt>
+                <dd class="font-bold text-alt-text">
+                  <a href={siteConfig.contact.xUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-accent">
+                    X ({siteConfig.contact.xHandle}) ↗
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <a
+            href="/contact"
+            data-track="start_project_click"
+            data-track-label="about"
+            class="flex min-h-[48px] w-full items-center justify-center rounded-full bg-accent px-6 text-xs font-extrabold uppercase tracking-wider text-accent-text transition-colors hover:bg-accent-hover sm:text-sm"
+          >
+            Start a project ↗
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
